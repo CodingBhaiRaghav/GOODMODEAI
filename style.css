@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base minimalist styling */
+body {
+    background-color: #FDFDFD;
+    color: #111827;
+}
+
+/* Elegant scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background-color: #E5E7EB;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: #D1D5DB;
+}
+
+/* Remove default focus outlines but keep focus styles for accessibility */
+*:focus-visible {
+    outline: 2px solid #E5E7EB;
+    outline-offset: 2px;
+}
