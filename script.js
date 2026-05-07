@@ -65,11 +65,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Set default selected to first model
                 modelSelect.selectedIndex = 0;
             } else {
-                modelSelect.innerHTML = '<option value="" disabled>No models found</option>';
+                modelSelect.innerHTML = '<option value="" disabled selected>No models found</option>';
             }
         } catch (error) {
             console.error("Failed to load models:", error);
-            modelSelect.innerHTML = '<option value="" disabled>Error loading models</option>';
+            modelSelect.innerHTML = '<option value="" disabled selected>Error loading models</option>';
         }
     }
 
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sortedChats.forEach(chat => {
             const li = document.createElement('li');
             const btn = document.createElement('button');
-            btn.className = `w-full text-left px-3 py-2 rounded-lg text-sm text-text-main transition-colors truncate ${chat.id === currentChatId ? 'bg-sidebar-hover' : 'hover:bg-sidebar-hover'}`;
+            btn.className = `w-full text-left px-3 py-2 rounded-lg text-sm transition-colors truncate ${chat.id === currentChatId ? 'bg-surface-variant text-on-surface' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-variant'}`;
             btn.textContent = chat.title || 'New Chat';
             btn.onclick = () => loadChat(chat.id);
             
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="flex-1 max-w-[90%]">
                     <div class="font-body-sm text-outline-variant mb-xs flex items-center gap-xs">
-                        <span class="font-medium text-on-surface-variant">IMAGINECLAW</span>
+                        <span class="font-medium text-on-surface-variant">GODMODEL</span>
                         <span class="text-xs">·</span>
                         <span class="text-xs">System initialized</span>
                     </div>
@@ -305,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="flex-1 max-w-[100%] md:max-w-[90%]">
                 <div class="font-body-sm text-outline-variant mb-xs flex items-center gap-xs">
-                    <span class="font-medium text-on-surface-variant">IMAGINECLAW</span>
+                    <span class="font-medium text-on-surface-variant">GODMODEL</span>
                 </div>
                 <div class="p-sm bg-surface-container-low border border-subtle border-l-2 border-l-primary rounded-xl rounded-tl-sm text-on-surface font-body-md shadow-sm">
                     ${formatMarkdown(text)}
