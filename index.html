@@ -3,214 +3,75 @@
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Aether AI - Chat Interface</title>
+<title>GODMODEL - Chat Interface</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="script.js" defer></script>
 <link rel="stylesheet" href="style.css">
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "outline": "#8b90a0",
-                        "surface-tint": "#adc6ff",
-                        "inverse-surface": "#e5e2e1",
-                        "tertiary-fixed": "#e5e2e1",
-                        "secondary-fixed-dim": "#e9b3ff",
-                        "on-secondary": "#510074",
-                        "tertiary-container": "#929090",
-                        "tertiary": "#c8c6c5",
-                        "surface-dim": "#131313",
-                        "on-secondary-container": "#e5a9ff",
-                        "outline-variant": "#414755",
-                        "on-secondary-fixed-variant": "#7200a3",
-                        "surface-container-lowest": "#0e0e0e",
-                        "surface-container-high": "#2a2a2a",
-                        "on-tertiary-container": "#2a2a2a",
-                        "primary": "#adc6ff",
-                        "secondary-container": "#7d01b1",
-                        "surface-variant": "#353534",
-                        "on-tertiary": "#313030",
-                        "on-error-container": "#ffdad6",
-                        "error": "#ffb4ab",
-                        "error-container": "#93000a",
-                        "surface-container-low": "#1c1b1b",
-                        "on-primary": "#002e69",
-                        "on-primary-fixed": "#001a41",
-                        "on-tertiary-fixed-variant": "#474746",
-                        "surface": "#131313",
-                        "primary-container": "#4b8eff",
-                        "on-error": "#690005",
-                        "on-primary-fixed-variant": "#004493",
-                        "secondary": "#e9b3ff",
-                        "inverse-on-surface": "#313030",
-                        "on-surface-variant": "#c1c6d7",
-                        "on-primary-container": "#00285c",
-                        "on-surface": "#e5e2e1",
-                        "surface-container": "#201f1f",
-                        "on-secondary-fixed": "#310048",
-                        "tertiary-fixed-dim": "#c8c6c5",
-                        "primary-fixed-dim": "#adc6ff",
-                        "surface-bright": "#3a3939",
-                        "on-background": "#e5e2e1",
-                        "inverse-primary": "#005bc1",
-                        "surface-container-highest": "#353534",
-                        "secondary-fixed": "#f6d9ff",
-                        "on-tertiary-fixed": "#1c1b1b",
-                        "background": "#131313",
-                        "primary-fixed": "#d8e2ff"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "chat-max": "800px",
-                        "gutter": "24px",
-                        "base": "8px",
-                        "xl": "64px",
-                        "sm": "12px",
-                        "md": "24px",
-                        "container-max": "1200px",
-                        "lg": "40px",
-                        "xs": "4px"
-                    },
-                    "fontFamily": {
-                        "h1": ["Space Grotesk"],
-                        "body-sm": ["Inter"],
-                        "h2": ["Space Grotesk"],
-                        "body-lg": ["Inter"],
-                        "h3": ["Space Grotesk"],
-                        "body-md": ["Inter"],
-                        "label-caps": ["Inter"],
-                        "code": ["Inter"]
-                    },
-                    "fontSize": {
-                        "h1": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
-                        "h2": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                        "h3": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
-                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
-                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
-                        "code": ["14px", { "lineHeight": "1.6", "fontWeight": "400" }]
-                    }
-                }
-            }
-        }
-    </script>
 </head>
-<body class="h-screen w-full overflow-hidden flex font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<body class="h-screen w-full overflow-hidden flex font-sans text-sm antialiased selection:bg-zinc-800 selection:text-zinc-100 bg-zinc-950 text-zinc-300">
 <!-- SideNavBar Component -->
-<aside class="hidden md:flex flex-col h-full p-sm gap-xs bg-surface-container border-r border-outline-variant w-64 flex-shrink-0 z-20 transition-transform duration-300">
+<aside class="hidden md:flex flex-col h-full p-4 gap-2 bg-zinc-900 border-r border-zinc-800 w-64 flex-shrink-0 z-20">
 <!-- Header -->
-<div class="flex items-center gap-sm mb-md px-base mt-xs cursor-pointer hover:opacity-80 transition-opacity">
-<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center border border-subtle">
-<img alt="User Profile" class="w-full h-full object-cover" data-alt="A striking profile avatar depicting a minimalist, highly professional male user in a modern studio setting. The image uses dramatic matte black and deep charcoal tones, subtly accented with sharp, precise lighting that emphasizes the face contours. A faint, sleek blue tech-inspired rim light adds a subtle high-tech corporate mood, perfectly matching a dark mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-3NITPyTDYTmSVbdJ9tM_zu2ANg7vGvjnZ9JXtC4FuUqsa2kqRcz253t0SLHQkTjV9-dgdPbMqiIVnKJjo1K6zezgP0Zi3lgwQUVTfOPNfWlbC1xH5Q2JyJF7coGE-GjTm3N3erXsXJhFq2OpXGL4mIrbTKniW-3DJaK3bAofjlCVZdBfvmd5-24AEJTpDxq4XNXaca-OtHV91mK3RYKQpzAaVkAmRGALwh-BSUyj-9mn0xUK2LfJ2sIKC3kJL_EAN85LEwwilkg"/>
-</div>
+<div class="flex items-center gap-3 mb-6 mt-2 px-2 cursor-pointer hover:opacity-80 transition-opacity">
 <div class="flex flex-col">
-<span class="font-h3 text-h3 font-bold text-on-surface leading-tight tracking-tight">GODMODEL</span>
-<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Pro Intelligence</span>
+<span class="text-xl font-semibold text-zinc-100 leading-tight tracking-tight">GODMODEL</span>
 </div>
 </div>
 <!-- CTA -->
-<button id="new-chat-btn" class="w-full flex items-center gap-sm px-md py-sm bg-surface-container-high hover:bg-surface-variant text-on-surface rounded-xl border border-subtle mb-sm transition-all duration-200 group">
-<span class="material-symbols-outlined text-[20px] text-primary group-hover:scale-110 transition-transform">add</span>
-<span class="font-body-md font-medium">New Chat</span>
-<span class="material-symbols-outlined ml-auto text-[16px] text-on-surface-variant opacity-50">edit_square</span>
+<button id="new-chat-btn" class="w-full flex items-center gap-2 px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 rounded-lg border border-zinc-700 mb-2 transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="font-medium">New Chat</span>
+<span class="material-symbols-outlined ml-auto text-[16px] text-zinc-400">edit_square</span>
 </button>
 <!-- Navigation Tabs -->
-<nav class="flex-1 overflow-y-auto pr-xs space-y-xs">
-<a class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container rounded-lg transition-transform scale-100 hover:scale-[0.98] cursor-default neon-glow" href="#">
-<span class="material-symbols-outlined text-[20px]">chat</span>
-<span class="font-body-md font-medium truncate">Recent Conversations</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">code</span>
-<span class="font-body-md truncate">Saved Snippets</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">tune</span>
-<span class="font-body-md truncate">Model Settings</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">analytics</span>
-<span class="font-body-md truncate">API Usage</span>
-</a>
-<!-- Contextual History Items (Fictionalized for depth) -->
-<div class="pt-md pb-xs">
-<span class="px-md font-label-caps text-label-caps text-outline-variant tracking-wider uppercase">Today</span>
+<nav class="flex-1 overflow-y-auto pr-1 space-y-1">
+<div class="pt-4 pb-2">
+<span class="px-3 text-xs text-zinc-500 tracking-wider uppercase font-semibold">Recent Chats</span>
 </div>
-<a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[16px] opacity-50">history</span>
-<span class="font-body-sm truncate text-sm">React Native Navigation Setup</span>
-</a>
-<a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[16px] opacity-50">history</span>
-<span class="font-body-sm truncate text-sm">PostgreSQL query optimization</span>
-</a>
-<div class="pt-sm pb-xs">
-<span class="px-md font-label-caps text-label-caps text-outline-variant tracking-wider uppercase">Recent Chats</span>
-</div>
-<ul id="chat-history-list" class="space-y-1">
+<ul id="chat-history-list" class="space-y-1 px-1">
 </ul>
 </nav>
 <!-- Footer -->
-<div class="mt-auto pt-sm border-t border-subtle flex flex-col gap-xs">
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-colors duration-200" href="#">
+<div class="mt-auto pt-4 border-t border-zinc-800 flex flex-col gap-1 pb-4">
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-400 hover:bg-zinc-800 rounded-lg hover:text-zinc-100 transition-colors duration-200" href="#">
 <span class="material-symbols-outlined text-[20px]">settings</span>
-<span class="font-body-md">Settings</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg hover:text-on-surface transition-colors duration-200" href="#">
-<span class="material-symbols-outlined text-[20px]">help</span>
-<span class="font-body-md">Help</span>
+<span>Settings</span>
 </a>
 </div>
 </aside>
 <!-- Main Content Area -->
-<main class="flex-1 flex flex-col h-full relative bg-background overflow-hidden">
+<main class="flex-1 flex flex-col h-full relative bg-zinc-950 overflow-hidden">
 <!-- TopAppBar Component (Mobile / Contextual) -->
-<header class="flex justify-between items-center w-full px-md py-sm bg-background border-b border-outline-variant z-10 flex-shrink-0 md:hidden">
-<div class="flex items-center gap-sm">
-<button class="text-on-surface-variant hover:text-primary transition-colors">
+<header class="flex justify-between items-center w-full px-4 py-3 bg-zinc-950 border-b border-zinc-800 z-10 flex-shrink-0 md:hidden">
+<div class="flex items-center gap-3">
+<button class="text-zinc-400 hover:text-zinc-100 transition-colors">
 <span class="material-symbols-outlined">menu</span>
 </button>
-<span class="font-h3 text-h3 font-bold text-primary tracking-tight">GODMODEL</span>
-</div>
-<div class="flex items-center gap-sm">
-<button class="text-on-surface-variant hover:text-primary transition-colors p-xs rounded-full hover:bg-surface-container">
-<span class="material-symbols-outlined text-[22px]">settings</span>
-</button>
-<button class="text-on-surface-variant hover:text-primary transition-colors p-xs rounded-full hover:bg-surface-container">
-<span class="material-symbols-outlined text-[22px]">account_circle</span>
-</button>
+<span class="text-lg font-bold text-zinc-100 tracking-tight">GODMODEL</span>
 </div>
 </header>
 <!-- Dropdown Control (Model Selector) -->
-<div class="absolute top-md left-1/2 -translate-x-1/2 z-20 group">
-<select id="model-select" class="appearance-none bg-surface-container-high border border-subtle text-primary font-body-sm font-medium rounded-xl px-md py-sm pr-8 shadow-[0_4px_24px_rgba(0,0,0,0.5)] backdrop-blur-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 group">
+<select id="model-select" class="appearance-none bg-zinc-900 border border-zinc-800 text-zinc-300 font-medium rounded-lg px-4 py-2 pr-8 focus:outline-none focus:ring-1 focus:ring-zinc-600 cursor-pointer hover:bg-zinc-800 transition-colors shadow-md">
     <option value="" disabled selected>Loading models...</option>
 </select>
-<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-primary">
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-zinc-400">
     <span class="material-symbols-outlined text-[18px]">expand_more</span>
 </div>
 </div>
 
 <!-- Chat Stream -->
-<div class="flex-1 overflow-y-auto px-gutter pt-xl pb-[120px] scroll-smooth" id="chat-stream">
-<div class="max-w-[800px] mx-auto w-full flex flex-col gap-md" id="chat-messages">
+<div class="flex-1 overflow-y-auto px-6 pt-16 pb-[120px] scroll-smooth" id="chat-stream">
+<div class="max-w-3xl mx-auto w-full flex flex-col gap-6" id="chat-messages">
 <!-- Chat messages will be injected here -->
 </div>
 
 <!-- Thinking State (Simulated) -->
-<div id="thinking-indicator" class="hidden max-w-[800px] mx-auto w-full mt-md mb-xl">
-<div class="flex gap-md">
-<div class="w-8 h-8 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center animate-pulse">
+<div id="thinking-indicator" class="hidden max-w-3xl mx-auto w-full mt-6 mb-12">
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-zinc-800 flex-shrink-0 flex items-center justify-center">
 <div class="typing-indicator flex items-center h-4">
     <span></span><span></span><span></span>
 </div>
@@ -219,31 +80,27 @@
 </div>
 </div>
 <!-- Input Area (Fixed Bottom) -->
-<div class="absolute bottom-0 w-full bg-gradient-to-t from-background via-background to-transparent pb-md pt-xl px-gutter z-20">
-<div class="max-w-[800px] mx-auto w-full relative">
-<!-- Scroll to bottom indicator (hidden normally) -->
-<button class="absolute -top-12 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-surface-container-high border border-subtle flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-lg hidden">
-<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
-</button>
-<div class="bg-[#1a1a1a] rounded-xl border border-subtle focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20 transition-all duration-300 shadow-[0_4px_24px_rgba(0,0,0,0.5)] overflow-hidden">
+<div class="absolute bottom-0 w-full bg-gradient-to-t from-zinc-950 via-zinc-950 to-transparent pb-6 pt-12 px-6 z-20">
+<div class="max-w-3xl mx-auto w-full relative">
+<div class="bg-zinc-900 rounded-xl border border-zinc-800 focus-within:border-zinc-600 transition-colors shadow-lg overflow-hidden">
 <!-- Text Area -->
-<textarea id="message-input" class="w-full bg-transparent text-on-surface placeholder-on-surface-variant font-body-md border-0 focus:ring-0 resize-none py-sm px-md min-h-[56px] max-h-[200px] outline-none" placeholder="Message GODMODEL..." rows="1" style="height: 56px;"></textarea>
+<textarea id="message-input" class="w-full bg-transparent text-zinc-100 placeholder-zinc-500 border-0 focus:ring-0 resize-none py-3 px-4 min-h-[56px] max-h-[200px] outline-none" placeholder="Message GODMODEL..." rows="1" style="height: 56px;"></textarea>
 <!-- Action Row -->
-<div class="flex items-center justify-between px-sm pb-sm pt-xs bg-[#1a1a1a]">
-<div class="flex items-center gap-xs">
-<button id="mic-button" class="p-xs text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-colors group relative">
+<div class="flex items-center justify-between px-2 pb-2 pt-1 bg-zinc-900">
+<div class="flex items-center gap-1">
+<button id="mic-button" class="p-2 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 rounded-lg transition-colors group relative">
 <span class="material-symbols-outlined text-[20px]">mic</span>
 </button>
 </div>
-<div class="flex items-center gap-xs">
-<button id="send-button" disabled class="h-8 w-8 bg-primary text-on-primary rounded-lg flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+<div class="flex items-center gap-1">
+<button id="send-button" disabled class="h-8 w-8 bg-zinc-100 text-zinc-950 rounded-lg flex items-center justify-center hover:bg-zinc-200 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
 <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">send</span>
 </button>
 </div>
 </div>
 </div>
-<div class="text-center mt-xs">
-<p class="font-body-sm text-[11px] text-outline-variant tracking-wide">GODMODEL can make mistakes. Verify critical information.</p>
+<div class="text-center mt-2">
+<p class="text-[11px] text-zinc-500 tracking-wide">GODMODEL can make mistakes. Verify critical information.</p>
 </div>
 </div>
 </div>

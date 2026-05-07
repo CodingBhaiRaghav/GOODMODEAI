@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sortedChats.forEach(chat => {
             const li = document.createElement('li');
             const btn = document.createElement('button');
-            btn.className = `w-full text-left px-3 py-2 rounded-lg text-sm transition-colors truncate ${chat.id === currentChatId ? 'bg-surface-variant text-on-surface' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-variant'}`;
+            btn.className = `w-full text-left px-3 py-2 rounded-lg text-sm transition-colors truncate ${chat.id === currentChatId ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'}`;
             btn.textContent = chat.title || 'New Chat';
             btn.onclick = () => loadChat(chat.id);
             
@@ -102,17 +102,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const startNewChat = () => {
         currentChatId = Date.now().toString();
         chatMessages.innerHTML = `
-            <div class="flex gap-md mt-md">
-                <div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center neon-glow">
-                    <span class="material-symbols-outlined text-on-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+            <div class="flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-zinc-800 flex-shrink-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-zinc-300 text-[18px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
                 </div>
                 <div class="flex-1 max-w-[90%]">
-                    <div class="font-body-sm text-outline-variant mb-xs flex items-center gap-xs">
-                        <span class="font-medium text-on-surface-variant">GODMODEL</span>
-                        <span class="text-xs">·</span>
-                        <span class="text-xs">System initialized</span>
+                    <div class="text-xs text-zinc-500 mb-1 flex items-center gap-2">
+                        <span class="font-semibold text-zinc-300">GODMODEL</span>
+                        <span>·</span>
+                        <span>System initialized</span>
                     </div>
-                    <div class="p-sm bg-surface-container-low border border-subtle border-l-2 border-l-primary rounded-xl rounded-tl-sm text-on-surface font-body-md shadow-sm">
+                    <div class="p-3 bg-zinc-900 border border-zinc-800 rounded-xl rounded-tl-sm text-zinc-300 text-sm shadow-sm">
                         <p>Hello! I'm ready to help. Please select a model from the top right to begin.</p>
                     </div>
                 </div>
@@ -223,14 +223,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // Match code blocks ```lang ... ```
         safeText = safeText.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
             return `
-                <div class="bg-[#050505] rounded-lg border border-subtle overflow-hidden mt-sm code-block-wrapper">
-                    <div class="flex items-center justify-between px-sm py-xs bg-[#111] border-b border-[#222]">
-                        <span class="font-code text-xs text-outline-variant">${lang || 'text'}</span>
-                        <button class="copy-btn flex items-center gap-xs text-outline-variant hover:text-primary transition-colors text-xs" onclick="copyCode(this)">
+                <div class="bg-zinc-950 rounded-lg border border-zinc-800 overflow-hidden mt-3 code-block-wrapper">
+                    <div class="flex items-center justify-between px-3 py-2 bg-zinc-900 border-b border-zinc-800">
+                        <span class="font-mono text-xs text-zinc-500">${lang || 'text'}</span>
+                        <button class="copy-btn flex items-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors text-xs" onclick="copyCode(this)">
                             <span class="material-symbols-outlined text-[14px]">content_copy</span> Copy
                         </button>
                     </div>
-                    <pre class="p-sm overflow-x-auto"><code class="font-code text-code leading-relaxed text-[#c8c6c5] code-content">${code}</code></pre>
+                    <pre class="p-3 overflow-x-auto"><code class="font-mono text-sm leading-relaxed text-zinc-300 code-content">${code}</code></pre>
                 </div>
             `;
         });
@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // A simple split by code-block-wrapper would be robust but we'll just do a basic replace
         // Note: The previous code just did replace(/\n/g, '<br>')
         // To not mess up code blocks, we should split by our custom div
-        const parts = safeText.split('<div class="bg-[#050505] rounded-lg border border-subtle overflow-hidden mt-sm code-block-wrapper">');
+        const parts = safeText.split('<div class="bg-zinc-950 rounded-lg border border-zinc-800 overflow-hidden mt-3 code-block-wrapper">');
         for (let i = 0; i < parts.length; i++) {
             if (i === 0) {
                 parts[i] = parts[i].replace(/\n/g, '<br>');
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         }
-        return parts.join('<div class="bg-[#050505] rounded-lg border border-subtle overflow-hidden mt-sm code-block-wrapper">');
+        return parts.join('<div class="bg-zinc-950 rounded-lg border border-zinc-800 overflow-hidden mt-3 code-block-wrapper">');
     };
 
     const addMessageToHistory = (role, text) => {
@@ -272,16 +272,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderUserMessageHTML = (text) => {
         const msgDiv = document.createElement('div');
-        msgDiv.className = 'flex gap-md mt-md flex-row-reverse';
+        msgDiv.className = 'flex gap-4 mt-6 flex-row-reverse';
         msgDiv.innerHTML = `
-            <div class="w-8 h-8 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center border border-subtle overflow-hidden">
-                <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUhEYD_PZ5OOlnfEVw9h8pWehRiqEk-sft8k3fRbbWj-YQLD5O1TiXv7fnSHO7AG2bQKSttE-hY55wS0Dgg5y8lD2IRvILSVuN0tNdGMv7VcG2ktlzOMsbfX43yoFALWjdfBcD6b903wtEVr8sshKmTE6ICtbZrO-abmI39DhGLsWRJoN7URldfp-jcHKiXM-WfwMnFdbmnzPrO9Ie-ZYm9DmG6BUUc3dCJdTR8h1juc0j3FTgCl0kPYTBJWcgWfjgslJch2GKiAc" />
+            <div class="w-8 h-8 rounded-full bg-zinc-800 flex-shrink-0 flex items-center justify-center">
+                <span class="font-medium text-zinc-300 text-xs">U</span>
             </div>
             <div class="flex-1 max-w-[85%] flex flex-col items-end">
-                <div class="font-body-sm text-outline-variant mb-xs mr-xs">
-                    <span class="font-medium text-on-surface-variant">User</span>
+                <div class="text-xs text-zinc-500 mb-1 mr-1">
+                    <span class="font-semibold text-zinc-400">User</span>
                 </div>
-                <div class="p-sm bg-surface-container-high border border-subtle rounded-xl rounded-tr-sm text-on-surface font-body-md shadow-sm text-left">
+                <div class="p-3 bg-zinc-800 border border-zinc-700 rounded-xl rounded-tr-sm text-zinc-200 text-sm shadow-sm text-left">
                     ${formatMarkdown(text)}
                 </div>
             </div>
@@ -297,20 +297,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderAiMessageHTML = (text) => {
         const msgDiv = document.createElement('div');
-        msgDiv.className = 'flex gap-md mt-md group';
+        msgDiv.className = 'flex gap-4 mt-6 group';
         
         msgDiv.innerHTML = `
-            <div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center neon-glow">
-                <span class="material-symbols-outlined text-on-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+            <div class="w-8 h-8 rounded-full bg-zinc-800 flex-shrink-0 flex items-center justify-center">
+                <span class="material-symbols-outlined text-zinc-300 text-[18px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
             </div>
             <div class="flex-1 max-w-[100%] md:max-w-[90%]">
-                <div class="font-body-sm text-outline-variant mb-xs flex items-center gap-xs">
-                    <span class="font-medium text-on-surface-variant">GODMODEL</span>
+                <div class="text-xs text-zinc-500 mb-1 flex items-center gap-2">
+                    <span class="font-semibold text-zinc-300">GODMODEL</span>
                 </div>
-                <div class="p-sm bg-surface-container-low border border-subtle border-l-2 border-l-primary rounded-xl rounded-tl-sm text-on-surface font-body-md shadow-sm">
+                <div class="p-3 bg-zinc-900 border border-zinc-800 rounded-xl rounded-tl-sm text-zinc-300 text-sm shadow-sm">
                     ${formatMarkdown(text)}
                     <div class="mt-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <button class="speak-btn text-on-surface-variant hover:text-primary flex items-center justify-center" title="Read Aloud">
+                        <button class="speak-btn text-zinc-500 hover:text-zinc-300 flex items-center justify-center" title="Read Aloud">
                             <span class="material-symbols-outlined text-[18px]">volume_up</span>
                         </button>
                     </div>
