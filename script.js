@@ -102,12 +102,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const startNewChat = () => {
         currentChatId = Date.now().toString();
         chatMessages.innerHTML = `
-            <div class="flex gap-4 group">
-                <div class="w-8 h-8 rounded-lg bg-surface border border-border flex-shrink-0 flex items-center justify-center text-primary mt-1">
-                    <span class="material-symbols-outlined text-[18px]">temp_preferences_custom</span>
+            <div class="flex gap-md mt-md">
+                <div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center neon-glow">
+                    <span class="material-symbols-outlined text-on-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
                 </div>
-                <div class="flex-1 max-w-[90%] pt-1">
-                    <div class="text-text-main text-[15px] leading-relaxed">
+                <div class="flex-1 max-w-[90%]">
+                    <div class="font-body-sm text-outline-variant mb-xs flex items-center gap-xs">
+                        <span class="font-medium text-on-surface-variant">IMAGINECLAW</span>
+                        <span class="text-xs">·</span>
+                        <span class="text-xs">System initialized</span>
+                    </div>
+                    <div class="p-sm bg-surface-container-low border border-subtle border-l-2 border-l-primary rounded-xl rounded-tl-sm text-on-surface font-body-md shadow-sm">
                         <p>Hello! I'm ready to help. Please select a model from the top right to begin.</p>
                     </div>
                 </div>
@@ -218,14 +223,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // Match code blocks ```lang ... ```
         safeText = safeText.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
             return `
-                <div class="code-block-wrapper">
-                    <div class="code-block-header">
-                        <span>${lang || 'text'}</span>
-                        <button class="copy-btn" onclick="copyCode(this)">
-                            <span class="material-symbols-outlined text-[14px]">content_copy</span> Copy code
+                <div class="bg-[#050505] rounded-lg border border-subtle overflow-hidden mt-sm code-block-wrapper">
+                    <div class="flex items-center justify-between px-sm py-xs bg-[#111] border-b border-[#222]">
+                        <span class="font-code text-xs text-outline-variant">${lang || 'text'}</span>
+                        <button class="copy-btn flex items-center gap-xs text-outline-variant hover:text-primary transition-colors text-xs" onclick="copyCode(this)">
+                            <span class="material-symbols-outlined text-[14px]">content_copy</span> Copy
                         </button>
                     </div>
-                    <div class="code-content">${code}</div>
+                    <pre class="p-sm overflow-x-auto"><code class="font-code text-code leading-relaxed text-[#c8c6c5] code-content">${code}</code></pre>
                 </div>
             `;
         });
@@ -234,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // A simple split by code-block-wrapper would be robust but we'll just do a basic replace
         // Note: The previous code just did replace(/\n/g, '<br>')
         // To not mess up code blocks, we should split by our custom div
-        const parts = safeText.split('<div class="code-block-wrapper">');
+        const parts = safeText.split('<div class="bg-[#050505] rounded-lg border border-subtle overflow-hidden mt-sm code-block-wrapper">');
         for (let i = 0; i < parts.length; i++) {
             if (i === 0) {
                 parts[i] = parts[i].replace(/\n/g, '<br>');
@@ -246,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         }
-        return parts.join('<div class="code-block-wrapper">');
+        return parts.join('<div class="bg-[#050505] rounded-lg border border-subtle overflow-hidden mt-sm code-block-wrapper">');
     };
 
     const addMessageToHistory = (role, text) => {
@@ -267,10 +272,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderUserMessageHTML = (text) => {
         const msgDiv = document.createElement('div');
-        msgDiv.className = 'flex justify-end mt-6 mb-2';
+        msgDiv.className = 'flex gap-md mt-md flex-row-reverse';
         msgDiv.innerHTML = `
-            <div class="max-w-[85%] bg-user-msg text-text-main rounded-2xl rounded-tr-sm px-5 py-3 text-[15px] leading-relaxed shadow-sm">
-                ${formatMarkdown(text)}
+            <div class="w-8 h-8 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center border border-subtle overflow-hidden">
+                <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUhEYD_PZ5OOlnfEVw9h8pWehRiqEk-sft8k3fRbbWj-YQLD5O1TiXv7fnSHO7AG2bQKSttE-hY55wS0Dgg5y8lD2IRvILSVuN0tNdGMv7VcG2ktlzOMsbfX43yoFALWjdfBcD6b903wtEVr8sshKmTE6ICtbZrO-abmI39DhGLsWRJoN7URldfp-jcHKiXM-WfwMnFdbmnzPrO9Ie-ZYm9DmG6BUUc3dCJdTR8h1juc0j3FTgCl0kPYTBJWcgWfjgslJch2GKiAc" />
+            </div>
+            <div class="flex-1 max-w-[85%] flex flex-col items-end">
+                <div class="font-body-sm text-outline-variant mb-xs mr-xs">
+                    <span class="font-medium text-on-surface-variant">User</span>
+                </div>
+                <div class="p-sm bg-surface-container-high border border-subtle rounded-xl rounded-tr-sm text-on-surface font-body-md shadow-sm text-left">
+                    ${formatMarkdown(text)}
+                </div>
             </div>
         `;
         chatMessages.appendChild(msgDiv);
@@ -284,20 +297,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderAiMessageHTML = (text) => {
         const msgDiv = document.createElement('div');
-        msgDiv.className = 'flex gap-4 mt-6 mb-2 group';
+        msgDiv.className = 'flex gap-md mt-md group';
         
         msgDiv.innerHTML = `
-            <div class="w-8 h-8 rounded-lg bg-surface border border-border flex-shrink-0 flex items-center justify-center text-primary mt-1">
-                <span class="material-symbols-outlined text-[18px]">temp_preferences_custom</span>
+            <div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center neon-glow">
+                <span class="material-symbols-outlined text-on-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
             </div>
-            <div class="flex-1 max-w-[90%]">
-                <div class="text-text-main text-[15px] leading-relaxed">
-                    ${formatMarkdown(text)}
+            <div class="flex-1 max-w-[100%] md:max-w-[90%]">
+                <div class="font-body-sm text-outline-variant mb-xs flex items-center gap-xs">
+                    <span class="font-medium text-on-surface-variant">IMAGINECLAW</span>
                 </div>
-                <div class="mt-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button class="speak-btn text-text-muted hover:text-text-main flex items-center justify-center" title="Read Aloud">
-                        <span class="material-symbols-outlined text-[18px]">volume_up</span>
-                    </button>
+                <div class="p-sm bg-surface-container-low border border-subtle border-l-2 border-l-primary rounded-xl rounded-tl-sm text-on-surface font-body-md shadow-sm">
+                    ${formatMarkdown(text)}
+                    <div class="mt-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="speak-btn text-on-surface-variant hover:text-primary flex items-center justify-center" title="Read Aloud">
+                            <span class="material-symbols-outlined text-[18px]">volume_up</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
